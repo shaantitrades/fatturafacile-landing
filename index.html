@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FatturaFacile — Registra le fatture su WhatsApp</title>
+    <meta name="description" content="FatturaFacile: invia la foto di una fattura su WhatsApp e la registriamo per il tuo commercialista. Semplice, veloce, in italiano." />
+    <meta name="theme-color" content="#0EA5E9" />
+    <style>
+      :root{--sky:#0ea5e9;--sky-dark:#0284c7;--ink:#0f172a;--muted:#64748b;--bg:#f0f9ff;--card:#fff;--border:#e2e8f0}
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;font-family:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+      a{color:inherit}
+      .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+      header.nav{position:sticky;top:0;z-index:10;background:rgba(240,249,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+      .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+      .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}
+      .brand .dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--sky),#38bdf8);color:#fff;font-size:18px}
+      .nav-links{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+      .nav-links a{text-decoration:none}
+      .nav-links a:hover{color:var(--sky-dark)}
+      .hero{padding:72px 0 56px;text-align:center}
+      .badge{display:inline-block;padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--sky-dark);background:#e0f2fe;border:1px solid #bae6fd}
+      h1{font-size:clamp(32px,6vw,54px);line-height:1.05;letter-spacing:-.035em;margin:18px auto 14px;max-width:820px;font-weight:800}
+      h1 em{font-style:normal;background:linear-gradient(90deg,var(--sky),#06b6d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+      .sub{color:var(--muted);font-size:clamp(16px,2.2vw,19px);max-width:620px;margin:0 auto 30px}
+      .cta-row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+      .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:12px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;transition:transform .15s ease,box-shadow .15s ease}
+      .btn:hover{transform:translateY(-1px)}
+      .btn-primary{background:linear-gradient(135deg,var(--sky),#38bdf8);color:#fff;box-shadow:0 10px 28px -12px rgba(14,165,233,.8)}
+      .btn-ghost{background:#fff;color:var(--ink);border-color:var(--border)}
+      .chat{max-width:420px;margin:46px auto 0;text-align:left;background:#fff;border:1px solid var(--border);border-radius:18px;padding:16px;box-shadow:0 24px 60px -30px rgba(2,132,199,.45)}
+      .msg{padding:11px 14px;border-radius:14px;font-size:14.5px;margin:8px 0;max-width:88%}
+      .msg.in{background:#f1f5f9}
+      .msg.out{background:#dcfce7;margin-left:auto}
+      .msg small{display:block;margin-top:4px;font-size:11px;color:var(--muted)}
+      section{padding:56px 0}
+      .grid{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+      @media(max-width:820px){.grid{grid-template-columns:1fr}.nav-links{display:none}}
+      .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px}
+      .card .num{width:32px;height:32px;border-radius:9px;background:#e0f2fe;color:var(--sky-dark);display:grid;place-items:center;font-weight:800;font-size:15px;margin-bottom:12px}
+      .card h3{margin:0 0 6px;font-size:17px;letter-spacing:-.01em}
+      .card p{margin:0;color:var(--muted);font-size:14.5px}
+      .features{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+      @media(max-width:820px){.features{grid-template-columns:1fr}}
+      .feat{display:flex;gap:12px;align-items:flex-start}
+      .feat .ic{font-size:20px;line-height:1.2}
+      .feat b{display:block;font-size:15px}
+      .feat span{color:var(--muted);font-size:14px}
+      h2{font-size:clamp(24px,3.6vw,34px);letter-spacing:-.03em;margin:0 0 10px}
+      .lead{color:var(--muted);margin:0 0 26px;max-width:620px}
+      .cta{background:linear-gradient(135deg,#0ea5e9,#22d3ee);color:#fff;border-radius:22px;padding:40px 28px;text-align:center}
+      .cta h2{color:#fff}
+      .cta p{color:rgba(255,255,255,.92);margin:0 0 22px}
+      .cta .btn-ghost{background:#fff;color:var(--sky-dark);border-color:#fff}
+      footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:13.5px}
+      .foot-inner{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+      .foot-inner a{text-decoration:none}
+      .foot-inner a:hover{color:var(--sky-dark)}
+    </style>
+  </head>  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <div class="brand"><span class="dot">🧾</span> FatturaFacile</div>
+        <nav class="nav-links">
+          <a href="#come-funziona">Come funziona</a>
+          <a href="#vantaggi">Vantaggi</a>
+          <a href="#contatti">Contatti</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap hero">
+        <span class="badge">Su WhatsApp · Nessuna app da installare</span>
+        <h1>La tua fattura, registrata in <em>10 secondi</em>.</h1>
+        <p class="sub">
+          Invia la foto di una fattura fornitore su WhatsApp: FatturaFacile la legge,
+          estrae i dati e la registra per il tuo commercialista.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#contatti">Inizia su WhatsApp →</a>
+          <a class="btn btn-ghost" href="#come-funziona">Scopri come funziona</a>
+        </div>
+
+        <div class="chat" aria-label="Esempio di conversazione WhatsApp">
+          <div class="msg in">📎 [foto della fattura]<small>Tu · 09:12</small></div>
+          <div class="msg out">📄 Fattura ricevuta, elaborazione in corso…<small>FatturaFacile · 09:12</small></div>
+          <div class="msg out">✅ Registrata: <b>ItalDesign S.R.L.</b> · N. 2026/0042 · <b>1.525,00 €</b><small>FatturaFacile · 09:13</small></div>
+        </div>
+      </div>
+
+      <section id="come-funziona">
+        <div class="wrap">
+          <h2>Come funziona</h2>
+          <p class="lead">Tre passaggi, zero software da imparare.</p>
+          <div class="grid">
+            <div class="card">
+              <div class="num">1</div>
+              <h3>Invii la foto</h3>
+              <p>Fotografa la fattura (o invia il PDF) direttamente nella chat WhatsApp.</p>
+            </div>
+            <div class="card">
+              <div class="num">2</div>
+              <h3>Leggiamo i dati</h3>
+              <p>Riconosciamo fornitore, Partita IVA, numero, data, imponibile, IVA e totale.</p>
+            </div>
+            <div class="card">
+              <div class="num">3</div>
+              <h3>È registrata</h3>
+              <p>La fattura finisce nella tua raccolta, pronta per il commercialista.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vantaggi">
+        <div class="wrap">
+          <h2>Perché FatturaFacile</h2>
+          <p class="lead">Pensato per artigiani e piccole imprese italiane.</p>
+          <div class="card features">
+            <div class="feat"><span class="ic">⚡</span><div><b>Veloce</b><span>Una foto e la fattura è registrata.</span></div></div>
+            <div class="feat"><span class="ic">🇮🇹</span><div><b>In italiano</b><span>Pensato per le fatture italiane, IVA e Partita IVA.</span></div></div>
+            <div class="feat"><span class="ic">💬</span><div><b>Su WhatsApp</b><span>Usi l’app che hai già, senza installare nulla.</span></div></div>
+            <div class="feat"><span class="ic">🔒</span><div><b>I tuoi dati</b><span>Le fatture restano nella tua raccolta, private.</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contatti">
+        <div class="wrap">
+          <div class="cta">
+            <h2>Pronto a provarla?</h2>
+            <p>Scrivici su WhatsApp: ti risponderemo in pochi secondi.</p>
+            <a class="btn btn-ghost" href="https://wa.me/393508734056" target="_blank" rel="noopener">Scrivici su WhatsApp →</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap foot-inner">
+        <span>© 2026 FatturaFacile — fatto in Italia 🇮🇹</span>
+        <span><a href="#come-funziona">Come funziona</a> · <a href="#vantaggi">Vantaggi</a> · <a href="#contatti">Contatti</a></span>
+      </div>
+    </footer>
+  </body>
+</html>
