@@ -5,7 +5,9 @@
       "namespace": "android_app",
       "package_name": "com.fatturafacile.app",
       "sha256_cert_fingerprints": [
-        "4B:92:01:05:43:E7:55:D5:92:0F:62:D0:AB:20:B5:37:D9:FC:33:E2:0F:10:6B:CA:06:E5:73:5A:C7:BF:A5:56"
+        "4B:92:01:05:43:E7:55:D5:92:0F:62:D0:AB:20:B5:37:D9:FC:33:E2:0F:10:6B:CA:06:E5:73:5A:C7:BF:A5:56",
+        "6F:28:E9:7C:FA:4C:97:F5:0A:90:05:56:EA:A8:B4:21:80:FD:EE:CE:50:80:D3:1B:BF:92:DC:A9:12:B2:1C:16",
+        "54:57:89:17:4F:34:BD:17:66:20:9A:D1:4A:57:DF:75:B4:A2:4B:1F:AE:E4:F4:FB:94:B6:4B:F5:1F:C5:FF:91"
       ]
     }
   }
